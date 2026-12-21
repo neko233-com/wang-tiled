@@ -1,5 +1,7 @@
 # wang-tiled
 
+English | [简体中文](README-CN.md)
+
 Tiled JSON map loader in pure Wang for 2D engines and editors.
 
 - Reads map metadata (`width`, `height`, `tilewidth`, `tileheight`, `orientation`, `infinite`).
