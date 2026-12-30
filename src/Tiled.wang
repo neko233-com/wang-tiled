@@ -37,56 +37,56 @@ pub class Map {
 
 fn JsonI64(obj: json, key: string, fallback: int64) -> int64 {
     if (!Json.Has(obj, key)) { return fallback; }
-    let v = Json.Get(obj, key);
-    let ty = Json.Type(v);
+    const v = Json.Get(obj, key);
+    const ty = Json.Type(v);
     if (ty != "int" && ty != "float") { return fallback; }
     return Json.AsI64(v);
 }
 
 fn JsonF64(obj: json, key: string, fallback: float64) -> float64 {
     if (!Json.Has(obj, key)) { return fallback; }
-    let v = Json.Get(obj, key);
-    let ty = Json.Type(v);
+    const v = Json.Get(obj, key);
+    const ty = Json.Type(v);
     if (ty != "int" && ty != "float") { return fallback; }
     return Json.AsF64(v);
 }
 
 fn JsonStr(obj: json, key: string, fallback: string) -> string {
     if (!Json.Has(obj, key)) { return fallback; }
-    let v = Json.Get(obj, key);
+    const v = Json.Get(obj, key);
     if (Json.Type(v) != "string") { return fallback; }
     return Json.AsString(v);
 }
 
 fn JsonBool(obj: json, key: string, fallback: bool) -> bool {
     if (!Json.Has(obj, key)) { return fallback; }
-    let v = Json.Get(obj, key);
+    const v = Json.Get(obj, key);
     if (Json.Type(v) != "bool") { return fallback; }
     return Json.AsBool(v);
 }
 
 pub fn Parse(text: string) -> Map {
-    let root = Json.Parse(text);
-    let tileLayers: List<TileLayer> = List.New();
-    let objectLayers: List<ObjectLayer> = List.New();
-    let layersKey = "layers";
+    const root = Json.Parse(text);
+    const tileLayers: List<TileLayer> = List.New();
+    const objectLayers: List<ObjectLayer> = List.New();
+    const layersKey = "layers";
     if (Json.Has(root, layersKey)) {
-        let layers = Json.Get(root, layersKey);
-        let count = Json.Len(layers);
+        const layers = Json.Get(root, layersKey);
+        const count = Json.Len(layers);
         var i: int32 = 0;
         while (i < count) {
-            let layer = Json.Get(root, "layers[" + ToString(i) + "]");
-            let kind = JsonStr(layer, "type", "");
-            let lname = JsonStr(layer, "name", "");
+            const layer = Json.Get(root, "layers[" + ToString(i) + "]");
+            const kind = JsonStr(layer, "type", "");
+            const lname = JsonStr(layer, "name", "");
             if (kind == "tilelayer") {
-                let dataList: List<int32> = List.New();
+                const dataList: List<int32> = List.New();
                 if (Json.Has(layer, "data")) {
-                    let data = Json.Get(layer, "data");
-                    let n = Json.Len(data);
+                    const data = Json.Get(layer, "data");
+                    const n = Json.Len(data);
                     var j: int32 = 0;
                     while (j < n) {
-                        let cell = Json.Get(layer, "data[" + ToString(j) + "]");
-                        let ct = Json.Type(cell);
+                        const cell = Json.Get(layer, "data[" + ToString(j) + "]");
+                        const ct = Json.Type(cell);
                         if (ct == "int" || ct == "float") { dataList.Push(Json.AsI64(cell) as int32); } else { dataList.Push(0); }
                         j += 1;
                     }
@@ -98,12 +98,12 @@ pub fn Parse(text: string) -> Map {
                     Data: dataList,
                 });
             } else if (kind == "objectgroup") {
-                let objs: List<TiledObject> = List.New();
+                const objs: List<TiledObject> = List.New();
                 if (Json.Has(layer, "objects")) {
-                    let count2 = Json.Len(Json.Get(layer, "objects"));
+                    const count2 = Json.Len(Json.Get(layer, "objects"));
                     var k: int32 = 0;
                     while (k < count2) {
-                        let o = Json.Get(layer, "objects[" + ToString(k) + "]");
+                        const o = Json.Get(layer, "objects[" + ToString(k) + "]");
                         var otype = JsonStr(o, "type", "");
                         if (otype == "" && Json.Has(o, "class")) { otype = JsonStr(o, "class", ""); }
                         objs.Push(new TiledObject {
@@ -138,7 +138,7 @@ pub fn Parse(text: string) -> Map {
 
 pub fn TileGid(layer: TileLayer, x: int32, y: int32) -> int32 {
     if (x < 0 || y < 0 || x >= layer.Width || y >= layer.Height) { return -1; }
-    let idx = y * (layer.Width as int32) + x;
+    const idx = y * (layer.Width as int32) + x;
     if (idx < 0 || idx >= layer.Data.Len()) { return -1; }
     return layer.Data.Get(idx);
 }

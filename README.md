@@ -9,3 +9,5 @@ Tiled JSON map loader in pure Wang for 2D engines and editors.
 - `TileGid` bounds-checks tile coordinates and missing data, returning `-1` instead of crashing; missing fields use safe defaults.
 
 Limits: JSON tile arrays only (no TMX/XML, no external `.tsx` tilesets, no chunked infinite maps, no animation/terrain metadata).
+
+Canonical Pascal entry `src/Tiled.wang`, current strict stock0 compiler 19f2689062bb ownership0 and focused VM/native 2/2 each. Prior source pins/receipts historical.
