@@ -35,3 +35,13 @@ fn missing_and_empty_fields_default_safely() {
     const e = Tiled.Parse(r#"{}"#);
     AssertEq(e.TileLayers.Len(), 0); AssertEq(e.ObjectLayers.Len(), 0);
 }
+
+@Test
+fn ExactUnsignedGidsAndCheckedTileGeometry(){
+    const data=r#"{"width":2,"height":2,"layers":[{"type":"tilelayer","width":2,"height":2,"data":[2147483649,1073741826,805306371,4294967295]}]}"#;const map=Tiled.Parse(data);Assert(map.Ok);const layer=map.TileLayers.Get(0);AssertEq(Tiled.TileGid(layer,0,0),2147483649);AssertEq(Tiled.TileGid(layer,1,1),4294967295);
+    const a=Tiled.DecodeGid(Tiled.TileGid(layer,0,0));Assert(a.Ok&&a.Horizontal&&!a.Vertical);AssertEq(a.Id,1);const b=Tiled.DecodeGid(Tiled.TileGid(layer,0,1));Assert(b.DiagonalOrHex60&&b.Hex120);AssertEq(b.Id,3);const c=Tiled.DecodeGid(4294967295);Assert(c.Horizontal&&c.Vertical&&c.DiagonalOrHex60&&c.Hex120);AssertEq(c.Id,268435455);Assert(!Tiled.DecodeGid(-1).Ok);
+    const prefix=r#"{"layers":[{"type":"tilelayer","width":W,"height":H,"data":[G]}]}"#;
+    for g in ["-1","4294967296","1.5","null"]{const bad=Tiled.Parse(prefix.Replace("W","1").Replace("H","1").Replace("G",g));Assert(!bad.Ok);AssertEq(bad.Error,"bad_tile_gid");}
+    Assert(!Tiled.Parse(prefix.Replace("W","9223372036854775807").Replace("H","9223372036854775807").Replace("G","1")).Ok);Assert(!Tiled.Parse(prefix.Replace("W","1.5").Replace("H","1").Replace("G","1")).Ok);Assert(!Tiled.Parse(prefix.Replace("W","2").Replace("H","1").Replace("G","1")).Ok);
+    const fake=new Tiled.TileLayer{Name:"huge",Width:9223372036854775807,Height:9223372036854775807,Data:List.New()};AssertEq(Tiled.TileGid(fake,2147483647,2147483647),-1);
+}

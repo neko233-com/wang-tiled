@@ -32,3 +32,5 @@ Use the exact package API, not a guessed standard-library equivalent.
 - If the checked compiler or dependency rejects older syntax, migrate intentionally with tests; never disable ownership to hide a diagnostic. Do not claim TLS, live service, platform or production acceptance beyond actual evidence.
 
 Canonical Pascal entry `src/Tiled.wang`, current strict stock0 compiler 19f2689062bb ownership0 and focused VM/native 2/2 each. Prior source pins/receipts historical.
+
+Use `Map.Ok/Error`; `TileGid` exact wire u32 carried in int64, `DecodeGid` lower28 and all flag bits. Invalid count/dims/noninteger GID reject, chunked/encoded unsupported. Current strict19f VM/native3/3.
